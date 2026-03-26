@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface — deep graphite slate */
+  --navy-950: #06070B;
+  --navy-900: #0B0D13;
+  --navy-800: #12151C;
+  --navy-700: #1A1E27;
+  --navy-600: #252A36;
+  --navy-500: #343B4A;
+  --navy-400: #505A6B;
+  --navy-300: #727E91;
+  --navy-200: #A3ADC0;
+  --navy-100: #E1E6EE;
+
+  /* Accent — champagne amber */
+  --gold-700: #7D5F1B;
+  --gold-600: #A37D24;
+  --gold-500: #C89A2D;
+  --gold-400: #DEB550;
+  --gold-300: #EFCE80;
+  --gold-200: #F9EDCA;
+
+  /* Text — warm parchment */
+  --ore-100: #F0ECE6;
+  --ore-200: #DED7CC;
+  --ore-300: #C0B7A8;
+  --ore-400: #988E7F;
+  --ore-500: #6B6255;
+
+  /* Minerais — refined geological */
+  --mineral-au: #C89A2D;
+  --mineral-cu: #1D8080;
+  --mineral-fe: #A04228;
+  --mineral-li: #7B5DBF;
+  --mineral-ni: #1F804A;
+  --mineral-mn: #B89425;
+  --mineral-nb: #7050B8;
+
+  /* Score tiers */
+  --tier-exceptional: #C89A2D;
+  --tier-high:        #22C55E;
+  --tier-moderate:    #F59E0B;
+  --tier-low:         #EF4444;
+  --tier-critical:    #6B7280;
+
+  /* Fontes */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ─── Base ─── */
+
+body {
+  background: var(--navy-950);
+  color: var(--ore-100);
+  font-family: var(--font-body);
+}
+
+/* Subtle background grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─── Scrollbar ─── */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--navy-600);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-600);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-600) transparent;
+}
+
+/* ─── Selection ─── */
+
+::selection {
+  background: rgba(200, 154, 45, 0.2);
+  color: var(--ore-100);
+}
+
+/* ─── Glass card utility ─── */
+
+.glass {
+  background: rgba(18, 21, 28, 0.6);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(37, 42, 54, 0.5);
+}
+
+.glass-strong {
+  background: rgba(11, 13, 19, 0.85);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  border: 1px solid rgba(37, 42, 54, 0.6);
+}
+
+/* ─── Gradient border utility ─── */
+
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(200, 154, 45, 0.3),
+    rgba(37, 42, 54, 0.3),
+    rgba(200, 154, 45, 0.15)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Glow utilities ─── */
+
+.glow-gold {
+  box-shadow:
+    0 0 20px rgba(200, 154, 45, 0.08),
+    0 0 60px rgba(200, 154, 45, 0.04);
+}
+
+.glow-gold-hover:hover {
+  box-shadow:
+    0 0 30px rgba(200, 154, 45, 0.12),
+    0 0 80px rgba(200, 154, 45, 0.06);
+}
+
+/* ─── Gradient text ─── */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--ore-100) 0%, var(--ore-300) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-600) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Leaflet overrides — dark theme integration ─── */
+
+.leaflet-control-zoom {
+  border: none !important;
+  margin-top: 110px !important;
+  margin-right: 12px !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(11, 13, 19, 0.9) !important;
+  backdrop-filter: blur(12px);
+  color: var(--navy-300) !important;
+  border: 1px solid rgba(37, 42, 54, 0.5) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+  transition: all 0.2s ease !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(18, 21, 28, 0.95) !important;
+  color: var(--gold-400) !important;
+  border-color: rgba(200, 154, 45, 0.3) !important;
+}
+.leaflet-control-zoom-in { border-radius: 8px 8px 0 0 !important; }
+.leaflet-control-zoom-out { border-radius: 0 0 8px 8px !important; border-top: none !important; }
+
+.leaflet-control-scale {
+  margin-bottom: 70px !important;
+}
+.leaflet-control-scale-line {
+  background: rgba(11, 13, 19, 0.85) !important;
+  border-color: rgba(37, 42, 54, 0.5) !important;
+  color: rgba(114, 126, 145, 0.8) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+}
+
+/* Leaflet popup dark theme */
+.gmis-popup .leaflet-popup-content-wrapper {
+  background: rgba(18, 21, 28, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(200, 154, 45, 0.2) !important;
+  border-radius: 12px !important;
+  color: var(--ore-100) !important;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(200, 154, 45, 0.05) !important;
+  padding: 0 !important;
+}
+.gmis-popup .leaflet-popup-content {
+  margin: 0 !important;
+}
+.gmis-popup .leaflet-popup-tip {
+  background: rgba(18, 21, 28, 0.95) !important;
+  border: 1px solid rgba(200, 154, 45, 0.2) !important;
+  box-shadow: none !important;
+}
+
+/* Marker resets */
+.gmis-marker {
+  background: none !important;
+  border: none !important;
+}
+.gmis-marker > div {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+
+/* Scrollbar-less horizontal scroll for filter bar */
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* ─── Animations ─── */
+
+/* Shimmer loading skeleton */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--navy-800) 25%, var(--navy-700) 50%, var(--navy-800) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* Score bar grow */
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: barGrow 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Live status pulse */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+.live-pulse { animation: livePulse 2.2s ease-in-out infinite; }
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+/* Slide up + fade */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-right {
+  animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle float */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Gradient rotation for accent borders */
+@keyframes gradientRotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+/* Score ring fill */
+@keyframes ringFill {
+  from { stroke-dashoffset: 283; }
+}
+.ring-fill {
+  animation: ringFill 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pulsing glow for exceptional items */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(200, 154, 45, 0.08); }
+  50% { box-shadow: 0 0 30px rgba(200, 154, 45, 0.15), 0 0 60px rgba(200, 154, 45, 0.05); }
+}
+.glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* Accent line — animated gradient */
+@keyframes accentSlide {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.accent-line {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--gold-600) 20%,
+    var(--gold-400) 50%,
+    var(--gold-600) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: accentSlide 4s ease-in-out infinite;
+}
+
+/* Button press feedback */
+.btn-press {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* ─── Range input styling ─── */
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  border: 2px solid var(--navy-800);
+  box-shadow: 0 0 8px rgba(200, 154, 45, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 12px rgba(200, 154, 45, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold-500);
+  border: 2px solid var(--navy-800);
+  box-shadow: 0 0 8px rgba(200, 154, 45, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* ─── Focus ring ─── */
+
+*:focus-visible {
+  outline: 2px solid rgba(200, 154, 45, 0.4);
+  outline-offset: 2px;
+}
